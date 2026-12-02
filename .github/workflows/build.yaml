@@ -9,8 +9,7 @@ on:
 env:
   DOCKER_REGISTRY: ghcr.io
   NAME: kartverket/geonorge-kartkatalog-solr
-  ENV_SUFFIX: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
-  DEPLOY_PATH: ${{ github.ref_name == 'main' && 'env/atkv3-prod/geonorge-kartkatalog/kartkatalog-solr-version' || 'env/atkv3-dev/geonorge-kartkatalog-dev/kartkatalog-solr-version' }}
+  DEPLOY_PATH: ${{ github.ref_name == 'main' && 'env/atkv3-prod/geonorge-kartkatalog/kartkatalog-solr-version' || 'env/atkv3-dev/geonorge-kartkatalog/kartkatalog-solr-version' }}
 
 jobs:
   build_image:
@@ -69,6 +68,13 @@ jobs:
           registry: ${{ env.DOCKER_REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ github.token }}
+
+      - name: Login to Docker Hardened Images
+        uses: docker/login-action@v4
+        with:
+          registry: dhi.io
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build docker image and push
         id: build_image
