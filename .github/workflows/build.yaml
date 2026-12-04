@@ -107,6 +107,7 @@ jobs:
         uses: kartverket/pharos@v0.7.1
         with:
           image_url: ${{ env.DOCKER_REGISTRY }}/${{ env.NAME }}:${{ needs.build_image.outputs.short_tag }}
+          trivy_vex: true
 
   deploy:
     runs-on: ubuntu-latest
