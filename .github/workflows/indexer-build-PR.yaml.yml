@@ -1,0 +1,39 @@
+name: Indexer Build PR
+
+on:
+  pull_request:
+    branches: [main, dev]
+    types: [opened, synchronize, reopened]
+    paths:
+      - "indexer/**"
+      - ".github/workflows/indexer-build-PR.yaml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Login to Docker Hardened Images
+        uses: docker/login-action@v4
+        with:
+          registry: dhi.io
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build docker image and test it
+        uses: docker/build-push-action@v7
+        with:
+          context: ./indexer
+          file: ./indexer/Dockerfile
+          push: false
+          build-args: |
+            RUN_VERIFICATIONS=true
