@@ -18,5 +18,21 @@ services:
     tmpfs:
       - /tmp:size=256m,uid=150,gid=150,mode=1777
 
+  indexer:
+    build:
+      context: ./indexer
+      dockerfile: Dockerfile
+    user: "150:150"
+    read_only: true
+    environment:
+      SOLR_URL: http://solr:8983/solr
+      GEONETWORK_URL: https://www.geonorge.no/geonetwork
+    ports:
+      - "8081:8080"
+    depends_on:
+      - solr
+    tmpfs:
+      - /tmp:size=64m,uid=150,gid=150,mode=1777
+
 volumes:
   solr-var:

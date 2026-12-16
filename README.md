@@ -40,3 +40,5 @@ Seeded data functionality for popularMetadata has been moved to Geonorge.Kartkat
   Solr home during container startup
 - `docker-compose.yml`: local/dev for the container runtime
 - `solr/`: Solr home, including `solr.xml`, core directories, and configsets
+- `indexer/`: Kotlin service that indexes GeoNetwork metadata into Solr. See
+    [`indexer/README.md`](indexer/README.md)
