@@ -35,8 +35,6 @@ dependencies {
     implementation(libs.logback.classic)
     implementation(ktorLibs.client.core)
     implementation(ktorLibs.client.cio)
-    implementation(ktorLibs.client.contentNegotiation)
-    implementation(ktorLibs.serialization.kotlinx.json)
 
     testImplementation(kotlin("test"))
     testImplementation(ktorLibs.server.testHost)

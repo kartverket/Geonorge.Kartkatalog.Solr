@@ -1,12 +1,10 @@
 package no.kartverket.geonorge.kartkatalog.indexer.geonetwork
 
-import kotlinx.serialization.json.JsonObject
-
 /**
- * Én metadatapost slik GeoNetwork leverer den. Vi tar vare på hele innholdet som JSON,
- * så mapping-oppgaven kan bestemme hvilke felt Solr-dokumentet skal ha.
+ * Én metadatapost som ISO 19139-XML, standardformatet alle CSW-kataloger leverer.
+ * Mapping-oppgaven tolker XML-en og bestemmer hvilke felt Solr-dokumentet skal ha.
  */
 data class GeonetworkRecord(
     val uuid: String,
-    val content: JsonObject,
+    val xml: String,
 )
