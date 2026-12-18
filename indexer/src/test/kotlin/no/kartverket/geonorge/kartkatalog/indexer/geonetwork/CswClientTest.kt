@@ -61,6 +61,36 @@ class CswClientTest {
         }
 
     @Test
+    fun `fortsetter forbi en side uten tolkbare poster`() =
+        runTest {
+            val client =
+                cswClient(pageSize = 2) { request ->
+                    val body = request.body.toByteArray().decodeToString()
+                    if ("startPosition=\"3\"" in body) {
+                        respondXml(getRecordsResponse(nextRecord = 0, "ccc"))
+                    } else {
+                        respondXml(getRecordsResponse(nextRecord = 3))
+                    }
+                }
+
+            assertEquals(listOf("ccc"), client.getAllRecords().toList().map { it.uuid })
+        }
+
+    @Test
+    fun `stopper når nextRecord ikke går framover`() =
+        runTest {
+            var requests = 0
+            val client =
+                cswClient(pageSize = 2) {
+                    requests++
+                    respondXml(getRecordsResponse(nextRecord = 1, "aaa"))
+                }
+
+            assertEquals(listOf("aaa"), client.getAllRecords().toList().map { it.uuid })
+            assertEquals(1, requests)
+        }
+
+    @Test
     fun `kaster feil når CSW svarer med en ExceptionReport`() =
         runTest {
             val client = cswClient { respondXml("""<ows:ExceptionReport xmlns:ows="http://www.opengis.net/ows"/>""") }

@@ -40,15 +40,19 @@ class CswClient(
     override suspend fun getRecord(uuid: String): GeonetworkRecord? =
         parse(post(getRecordByIdRequest(uuid))).records.firstOrNull()
 
-    /** Henter én side om gangen, sortert på uuid, til CSW svarer at det ikke er flere (nextRecord = 0). */
+    /**
+     * Henter én side om gangen, sortert på uuid. Fortsetter så lenge CSW peker framover (nextRecord),
+     * og stopper når den svarer 0 – eller ikke kommer videre, så en feil i serveren ikke gir evig løkke.
+     */
     override fun getAllRecords(): Flow<GeonetworkRecord> =
         flow {
             var startPosition = 1
             do {
                 val page = parse(post(getRecordsRequest(startPosition)))
                 page.records.forEach { emit(it) }
+                val previousPosition = startPosition
                 startPosition = page.nextRecord
-            } while (startPosition > 0 && page.records.isNotEmpty())
+            } while (startPosition > previousPosition)
         }
 
     private suspend fun post(requestXml: String): String =
