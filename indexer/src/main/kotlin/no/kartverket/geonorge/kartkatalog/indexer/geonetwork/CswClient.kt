@@ -75,7 +75,7 @@ class CswClient(
     private fun getRecordsRequest(startPosition: Int): String =
         """
         <?xml version="1.0" encoding="UTF-8"?>
-        <csw:GetRecords xmlns:csw="$CSW_NS" xmlns:ogc="http://www.opengis.net/ogc" service="CSW" version="2.0.2"
+        <csw:GetRecords xmlns:csw="$CSW_NS" xmlns:ogc="http://www.opengis.net/ogc" xmlns:apiso="http://www.opengis.net/cat/csw/apiso/1.0" service="CSW" version="2.0.2"
             resultType="results" startPosition="$startPosition" maxRecords="$pageSize" outputSchema="$GMD_NS">
             <csw:Query typeNames="csw:Record">
                 <csw:ElementSetName>full</csw:ElementSetName>
